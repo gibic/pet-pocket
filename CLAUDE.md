@@ -1,0 +1,53 @@
+# Pocket Pet
+
+A virtual pet REST API, built to learn Hono and clean architecture.
+
+## Environment
+
+- macOS Monterey, Bun 1.2.23 (do not upgrade Bun or use newer-only APIs)
+- Hono, TypeScript strict, Zod, `bun test`
+- If a dependency fails on this setup, tell me before changing versions
+
+## Architecture
+
+src/
+domain/ pure entities and rules; no imports from other layers
+application/ use cases and ports (PetRepository, Clock, IdGenerator)
+infrastructure/ port implementations (in-memory first)
+http/ routes, validation, error mapping
+app.ts composition root: createApp(deps)
+index.ts server entry
+tests/ mirrors src/
+
+Dependencies point inward: http/infrastructure -> application -> domain.
+
+## Rules
+
+- No business logic in route handlers
+- Domain functions are pure; pass in the current time, never call Date.now()
+- Typed domain errors, mapped to HTTP status in one place
+- Small functions, clear names, no `any`
+- No abstraction until it is needed
+
+## Testing
+
+- Write the test first
+- Domain and use cases: unit tests with a fake clock and fixed IDs
+- HTTP: test with `app.request()`, no real server
+- Before finishing a step: `bun test` and `bunx tsc --noEmit` must pass
+
+## Game rules
+
+- Pet: name (1-20 chars), hunger and happiness (0-100)
+- New pet: hunger 0, happiness 100
+- Each full hour: hunger +5, happiness -3
+- Feed: hunger -30. Play: happiness +20, hunger +10
+- Hunger 100 means the pet ran away; it cannot be fed or played with
+- Partial hours must carry over between actions
+
+## API
+
+- POST /pets
+- GET /pets/:id
+- POST /pets/:id/feed
+- POST /pets/:id/play

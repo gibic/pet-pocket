@@ -1,0 +1,16 @@
+{
+  "name": "pocket-pet",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "hono": "^4.13.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.23",
+    "@types/node": "24.5.2",
+    "typescript": "~5.9"
+  }
+}
