@@ -31,7 +31,11 @@ describe('createPet', () => {
     expect(createPet('pet-1', 'a'.repeat(20), T0).name).toHaveLength(20)
   })
 
-  test.each(['', '   ', 'a'.repeat(21)])('rejects name %p', (name) => {
+  test('counts an emoji as one character', () => {
+    expect(createPet('pet-1', '🐶'.repeat(20), T0).name).toBe('🐶'.repeat(20))
+  })
+
+  test.each(['', '   ', 'a'.repeat(21), '🐶'.repeat(21)])('rejects name %p', (name) => {
     expect(() => createPet('pet-1', name, T0)).toThrow(expect.objectContaining({ name: 'InvalidPetNameError' }))
   })
 })

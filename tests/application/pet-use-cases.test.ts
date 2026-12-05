@@ -95,10 +95,11 @@ describe('playWithPet', () => {
     expect(await pets.findById('pet-1')).toEqual(pet)
   })
 
-  test('rejects a pet that ran away', async () => {
-    await createPet(deps, 'Rex')
+  test('rejects a pet that ran away and saves nothing', async () => {
+    const created = await createPet(deps, 'Rex')
     clock.advanceHours(20)
     await expect(playWithPet(deps, 'pet-1')).rejects.toThrow(expect.objectContaining({ name: 'PetRanAwayError' }))
+    expect(await pets.findById('pet-1')).toEqual(created)
   })
 
   test('rejects an unknown id', async () => {

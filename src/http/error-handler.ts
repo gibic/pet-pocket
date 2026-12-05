@@ -1,5 +1,4 @@
 import type { ErrorHandler } from 'hono'
-import { HTTPException } from 'hono/http-exception'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { z } from 'zod'
 import type { PetNotFoundError } from '../application/errors'
@@ -17,7 +16,6 @@ const STATUS_BY_ERROR_NAME = new Map<string, ContentfulStatusCode>(
 )
 
 export const handleError: ErrorHandler = (err, c) => {
-  if (err instanceof HTTPException) return err.getResponse()
   if (err instanceof z.ZodError) {
     return c.json({ error: 'ValidationError', message: z.prettifyError(err) }, 400)
   }
