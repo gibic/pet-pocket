@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import { validator } from 'hono/validator'
 import { z } from 'zod'
 import { createPet, feedPet, getPet, playWithPet, type PetDeps } from '../application/pet-use-cases'
 import { hasRunAway, type Pet } from '../domain/pet'
@@ -18,8 +19,9 @@ const toPetResponse = (pet: Pet) => ({
 
 export function createPetRoutes(deps: PetDeps) {
   return new Hono()
-    .post('/', async (c) => {
-      const { name } = createPetBody.parse(await c.req.json().catch(() => undefined))
+    // Reads the body itself so a non-JSON Content-Type still gets parsed, as before.
+    .post('/', validator('json', async (_value, c) => createPetBody.parse(await c.req.json().catch(() => undefined))), async (c) => {
+      const { name } = c.req.valid('json')
       return c.json(toPetResponse(await createPet(deps, name)), 201)
     })
     .get('/:id', async (c) => c.json(toPetResponse(await getPet(deps, c.req.param('id')))))

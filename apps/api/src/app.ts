@@ -4,8 +4,7 @@ import { handleError } from './http/error-handler'
 import { createPetRoutes } from './http/pet-routes'
 
 export function createApp(deps: PetDeps) {
-  const app = new Hono()
-  app.onError(handleError)
-  app.route('/pets', createPetRoutes(deps))
-  return app
+  return new Hono().onError(handleError).route('/pets', createPetRoutes(deps))
 }
+
+export type AppType = ReturnType<typeof createApp>

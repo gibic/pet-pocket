@@ -10,7 +10,7 @@ A virtual pet REST API, built to learn Hono and clean architecture.
 
 ## Architecture
 
-Bun workspace monorepo. Apps live in apps/*; the API is apps/api.
+Bun workspace monorepo. Apps live in apps/\*; the API is apps/api.
 
 apps/api/src/
 domain/ pure entities and rules; no imports from other layers
@@ -53,3 +53,15 @@ Dependencies point inward: http/infrastructure -> application -> domain.
 - GET /pets/:id
 - POST /pets/:id/feed
 - POST /pets/:id/play
+
+## Layout
+
+- apps/api: Hono API (the earlier src/ and tests/ paths are inside here)
+- apps/web: Svelte 5, Vite, TypeScript
+
+## Frontend
+
+- src/lib/api, src/lib/state (runes), src/lib/components
+- Components don't call the API directly
+- Game rules stay in the API
+- UI SDK is beta: pin exact versions, don't invent APIs
