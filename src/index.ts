@@ -1,9 +1,10 @@
-import { Hono } from 'hono'
+import { createApp } from './app'
+import { createCryptoIdGenerator } from './infrastructure/crypto-id-generator'
+import { createInMemoryPetRepository } from './infrastructure/in-memory-pet-repository'
+import { createSystemClock } from './infrastructure/system-clock'
 
-const app = new Hono()
-
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
+export default createApp({
+  pets: createInMemoryPetRepository(),
+  clock: createSystemClock(),
+  ids: createCryptoIdGenerator(),
 })
-
-export default app
