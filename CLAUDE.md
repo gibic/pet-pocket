@@ -10,14 +10,16 @@ A virtual pet REST API, built to learn Hono and clean architecture.
 
 ## Architecture
 
-src/
+Bun workspace monorepo. Apps live in apps/*; the API is apps/api.
+
+apps/api/src/
 domain/ pure entities and rules; no imports from other layers
 application/ use cases and ports (PetRepository, Clock, IdGenerator)
 infrastructure/ port implementations (in-memory first)
 http/ routes, validation, error mapping
 app.ts composition root: createApp(deps)
 index.ts server entry
-tests/ mirrors src/
+apps/api/tests/ mirrors apps/api/src/
 
 Dependencies point inward: http/infrastructure -> application -> domain.
 
@@ -34,7 +36,7 @@ Dependencies point inward: http/infrastructure -> application -> domain.
 - Write the test first
 - Domain and use cases: unit tests with a fake clock and fixed IDs
 - HTTP: test with `app.request()`, no real server
-- Before finishing a step: `bun test` and `bunx tsc --noEmit` must pass
+- Before finishing a step: `bun run test` and `bun run typecheck` (from the repo root) must pass
 
 ## Game rules
 

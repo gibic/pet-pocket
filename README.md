@@ -16,11 +16,15 @@ bun install
 
 ## Commands
 
+This is a Bun workspace monorepo. The API lives in `apps/api`. Run these from the repo root:
+
 ```sh
 bun run dev         # start the server with hot reload on http://localhost:3000
-bun test            # run the tests
-bunx tsc --noEmit   # typecheck
+bun run test        # run the tests in every workspace
+bun run typecheck   # typecheck every workspace
 ```
+
+Inside `apps/api`, `bun test` and `bunx tsc --noEmit` also work.
 
 ## Game rules
 
@@ -32,11 +36,11 @@ bunx tsc --noEmit   # typecheck
 
 ## Status
 
-- [x] Domain rules (`src/domain`)
-- [x] Use cases and ports (`src/application`)
-- [x] In-memory infrastructure (`src/infrastructure`)
-- [x] HTTP API (`src/http`)
-- [x] Composition root (`src/app.ts`) and server entry (`src/index.ts`)
+- [x] Domain rules (`apps/api/src/domain`)
+- [x] Use cases and ports (`apps/api/src/application`)
+- [x] In-memory infrastructure (`apps/api/src/infrastructure`)
+- [x] HTTP API (`apps/api/src/http`)
+- [x] Composition root (`apps/api/src/app.ts`) and server entry (`apps/api/src/index.ts`)
 
 ## API
 

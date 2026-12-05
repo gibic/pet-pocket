@@ -1,16 +1,10 @@
 {
   "name": "pocket-pet",
+  "private": true,
+  "workspaces": ["apps/*"],
   "scripts": {
-    "dev": "bun run --hot src/index.ts",
-    "test": "bun test"
-  },
-  "dependencies": {
-    "hono": "^4.13.16",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/bun": "1.2.23",
-    "@types/node": "24.5.2",
-    "typescript": "~5.9"
+    "dev": "bun run --filter @pocket-pet/api dev",
+    "test": "bun run --filter '*' test",
+    "typecheck": "bun run --filter '*' typecheck"
   }
 }
