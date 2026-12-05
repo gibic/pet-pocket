@@ -45,7 +45,13 @@ describe('POST /pets', () => {
   test('rejects a body that is not JSON with 400', async () => {
     const res = await app.request('/pets', { method: 'POST', body: 'not json' })
     expect(res.status).toBe(400)
-    expect(await res.json()).toMatchObject({ error: 'ValidationError' })
+    expect(await res.json()).toEqual({ error: 'ValidationError', message: '✖ Request body must be valid JSON' })
+  })
+
+  test('rejects a JSON body that is not an object with 400', async () => {
+    const res = await postJson('/pets', 'Rex')
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({ message: expect.stringContaining('expected object, received string') })
   })
 })
 
