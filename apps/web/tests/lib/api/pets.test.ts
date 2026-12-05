@@ -25,11 +25,11 @@ describe('pet API', () => {
     expect(await requests[0]?.json()).toEqual({ name: 'Rex' })
   })
 
-  test.each([
+  test.each<[action: 'get' | 'feed' | 'play', method: string, path: string]>([
     ['get', 'GET', '/pets/pet-1'],
     ['feed', 'POST', '/pets/pet-1/feed'],
     ['play', 'POST', '/pets/pet-1/play'],
-  ] as const)('%s calls %s %s', async (action, method, path) => {
+  ])('%s calls %s %s', async (action, method, path) => {
     const { petApi, requests } = clientAnswering(200, rex)
     expect(await petApi[action]('pet-1')).toEqual(rex)
     expect(requests[0]?.method).toBe(method)
