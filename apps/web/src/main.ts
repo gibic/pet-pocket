@@ -1,4 +1,5 @@
 import { mount } from 'svelte'
+import '@ui-sdk/core/web.css'
 import './app.css'
 import App from './App.svelte'
 
