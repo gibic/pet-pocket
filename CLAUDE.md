@@ -39,6 +39,14 @@ Dependencies point inward: http/infrastructure -> application -> domain.
 - HTTP: test with `app.request()`, no real server
 - Before finishing a step: `bun run test` and `bun run typecheck` (from the repo root) must pass
 
+## Git workflow
+
+- Trunk-based development: `main` is the trunk and is always releasable
+- Short-lived branches off `main` (hours to a day or two), merged back to `main` and then deleted
+- Small, focused commits; rebase on `main` before merging to keep history linear
+- `bun run test` and `bun run typecheck` must pass before merging to `main`
+- Hide unfinished features behind a flag instead of keeping long-lived branches
+
 ## Game rules
 
 - Pet: name (1-20 chars), hunger and happiness (0-100)
