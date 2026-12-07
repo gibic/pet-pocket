@@ -15,10 +15,10 @@ Bun workspace monorepo. Apps live in apps/\*; the API is apps/api.
 apps/api/src/
 domain/ pure entities and rules; no imports from other layers
 application/ use cases and ports (PetRepository, Clock, IdGenerator)
-infrastructure/ port implementations (in-memory first)
+infrastructure/ port implementations (in-memory for tests, SQLite via bun:sqlite)
 http/ routes, validation, error mapping
 app.ts composition root: createApp(deps)
-index.ts server entry
+index.ts server entry; uses the SQLite repository (DB_PATH, default pets.db)
 apps/api/tests/ mirrors apps/api/src/
 
 Dependencies point inward: http/infrastructure -> application -> domain.
@@ -30,6 +30,7 @@ Dependencies point inward: http/infrastructure -> application -> domain.
 - Typed domain errors, mapped to HTTP status in one place
 - Small functions, clear names, no `any`
 - No abstraction until it is needed
+- SQLite schema has no migrations yet: `CREATE TABLE IF NOT EXISTS` never alters an existing table, so add a migration before changing the pets schema
 
 ## Testing
 
